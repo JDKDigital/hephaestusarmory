@@ -1,0 +1,11 @@
+{
+  "max_level": 1,
+  "roles": [
+    "helmet"
+  ],
+  "scaling": {
+    "base": 16,
+    "item": "minecraft:golden_carrot",
+    "multiplier": 2.0
+  }
+}

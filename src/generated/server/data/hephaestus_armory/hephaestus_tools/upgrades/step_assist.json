@@ -1,0 +1,11 @@
+{
+  "max_level": 1,
+  "roles": [
+    "boots"
+  ],
+  "scaling": {
+    "base": 16,
+    "item": "minecraft:scaffolding",
+    "multiplier": 2.0
+  }
+}

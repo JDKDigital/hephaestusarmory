@@ -2,26 +2,32 @@ package com.titammods.hephaestus_armory.armor;
 
 import com.titammods.hephaestus_armory.HephaestusArmory;
 import com.titammods.hephaestus_tools.effect.ActiveEffect;
+import com.titammods.hephaestus_tools.effect.LevelValue;
 import com.titammods.hephaestus_tools.effect.ToolEffect;
+import com.titammods.hephaestus_armory.effect.DamageReductionEffect;
+import com.titammods.hephaestus_armory.effect.ReflectDamageEffect;
 import com.titammods.hephaestus_armory.effect.WornEffect;
 import com.titammods.hephaestus_tools.table.ToolRole;
 import com.titammods.hephaestus_tools.table.ToolUpgrade;
+import com.titammods.hephaestus_tools.table.upgrade.UpgradeDefinition;
 import com.titammods.hephaestus_tools.tools.nbt.ToolConstructionData.ModifierEntry;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.equipment.ArmorType;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class ArmorModifiers {
@@ -54,8 +60,8 @@ public class ArmorModifiers {
             RESPIRATION, AQUA_AFFINITY, NIGHT_VISION, VITALITY, SWIFT_SNEAK, SWIFTNESS,
             FEATHER_FALLING, DEPTH_STRIDER, LEAPING, STEP_ASSIST);
 
-    public static final Set<String> PROTECTIONS = Set.of(
-            "protection", "fire_resistance", "blast_protection", "projectile_protection");
+    public static final List<Identifier> PROTECTIONS = List.of(
+            PROTECTION, FIRE_RESISTANCE, BLAST_PROTECTION, PROJECTILE_PROTECTION);
 
     private ArmorModifiers() {}
 
@@ -63,32 +69,37 @@ public class ArmorModifiers {
         return Identifier.fromNamespaceAndPath(HephaestusArmory.MOD_ID, path);
     }
 
-    public static void addUpgrades(List<ToolUpgrade> registry) {
-        registry.add(upgrade(PROTECTION, ToolRole.ARMOR, 4, Items.IRON_BLOCK, 2));
-        registry.add(upgrade(FIRE_RESISTANCE, ToolRole.ARMOR, 4, Items.MAGMA_CREAM, 4));
-        registry.add(upgrade(BLAST_PROTECTION, ToolRole.ARMOR, 4, Items.OBSIDIAN, 4));
-        registry.add(upgrade(PROJECTILE_PROTECTION, ToolRole.ARMOR, 4, Items.ARMADILLO_SCUTE, 2));
-        registry.add(upgrade(THORNS, ToolRole.ARMOR, 3, Items.CACTUS, 8));
-        registry.add(upgrade(FORTIFIED, ToolRole.ARMOR, 5, Items.CRYING_OBSIDIAN, 4));
-        registry.add(upgrade(PLATED, ToolRole.ARMOR, 3, Items.IRON_INGOT, 8));
-        registry.add(upgrade(TOUGHENED, ToolRole.ARMOR, 3, Items.DIAMOND, 2));
-        registry.add(upgrade(PADDED, ToolRole.ARMOR, 2, Items.WHITE_WOOL, 8));
-        registry.add(upgrade(RESPIRATION, ToolRole.HELMET, 3, Items.PRISMARINE_CRYSTALS, 4));
-        registry.add(upgrade(AQUA_AFFINITY, ToolRole.HELMET, 1, Items.HEART_OF_THE_SEA, 1));
-        registry.add(upgrade(NIGHT_VISION, ToolRole.HELMET, 1, Items.GOLDEN_CARROT, 16));
-        registry.add(upgrade(VITALITY, ToolRole.CHESTPLATE, 2, Items.GOLDEN_APPLE, 2));
-        registry.add(upgrade(SWIFT_SNEAK, ToolRole.LEGGINGS, 3, Items.ECHO_SHARD, 2));
-        registry.add(upgrade(SWIFTNESS, ToolRole.LEGGINGS, 3, Items.SUGAR, 16));
-        registry.add(upgrade(FEATHER_FALLING, ToolRole.BOOTS, 4, Items.FEATHER, 8));
-        registry.add(upgrade(DEPTH_STRIDER, ToolRole.BOOTS, 3, Items.NAUTILUS_SHELL, 1));
-        registry.add(upgrade(LEAPING, ToolRole.BOOTS, 2, Items.RABBIT_FOOT, 2));
-        registry.add(upgrade(STEP_ASSIST, ToolRole.BOOTS, 1, Items.SCAFFOLDING, 16));
+    public static Map<Identifier, UpgradeDefinition> definitions() {
+        Map<Identifier, UpgradeDefinition> out = new LinkedHashMap<>();
+        out.put(PROTECTION, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 4, Items.IRON_BLOCK, 2).withIncompatible(otherProtections(PROTECTION)));
+        out.put(FIRE_RESISTANCE, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 4, Items.MAGMA_CREAM, 4).withIncompatible(otherProtections(FIRE_RESISTANCE)));
+        out.put(BLAST_PROTECTION, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 4, Items.OBSIDIAN, 4).withIncompatible(otherProtections(BLAST_PROTECTION)));
+        out.put(PROJECTILE_PROTECTION, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 4, Items.ARMADILLO_SCUTE, 2).withIncompatible(otherProtections(PROJECTILE_PROTECTION)));
+        out.put(THORNS, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 3, Items.CACTUS, 8));
+        out.put(FORTIFIED, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 5, Items.CRYING_OBSIDIAN, 4));
+        out.put(PLATED, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 3, Items.IRON_INGOT, 8));
+        out.put(TOUGHENED, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 3, Items.DIAMOND, 2));
+        out.put(PADDED, UpgradeDefinition.scaling(EnumSet.of(ToolRole.ARMOR), 2, Items.WHITE_WOOL, 8));
+        out.put(RESPIRATION, UpgradeDefinition.scaling(EnumSet.of(ToolRole.HELMET), 3, Items.PRISMARINE_CRYSTALS, 4));
+        out.put(AQUA_AFFINITY, UpgradeDefinition.scaling(EnumSet.of(ToolRole.HELMET), 1, Items.HEART_OF_THE_SEA, 1));
+        out.put(NIGHT_VISION, UpgradeDefinition.scaling(EnumSet.of(ToolRole.HELMET), 1, Items.GOLDEN_CARROT, 16));
+        out.put(VITALITY, UpgradeDefinition.scaling(EnumSet.of(ToolRole.CHESTPLATE), 2, Items.GOLDEN_APPLE, 2));
+        out.put(SWIFT_SNEAK, UpgradeDefinition.scaling(EnumSet.of(ToolRole.LEGGINGS), 3, Items.ECHO_SHARD, 2));
+        out.put(SWIFTNESS, UpgradeDefinition.scaling(EnumSet.of(ToolRole.LEGGINGS), 3, Items.SUGAR, 16));
+        out.put(FEATHER_FALLING, UpgradeDefinition.scaling(EnumSet.of(ToolRole.BOOTS), 4, Items.FEATHER, 8));
+        out.put(DEPTH_STRIDER, UpgradeDefinition.scaling(EnumSet.of(ToolRole.BOOTS), 3, Items.NAUTILUS_SHELL, 1));
+        out.put(LEAPING, UpgradeDefinition.scaling(EnumSet.of(ToolRole.BOOTS), 2, Items.RABBIT_FOOT, 2));
+        out.put(STEP_ASSIST, UpgradeDefinition.scaling(EnumSet.of(ToolRole.BOOTS), 1, Items.SCAFFOLDING, 16));
+        return out;
     }
 
-    private static ToolUpgrade upgrade(Identifier id, ToolRole role, int maxLevel, Item cost, int baseCost) {
-        return new ToolUpgrade(id, "upgrade." + id.getNamespace() + "." + id.getPath(), EnumSet.of(role), maxLevel, cost, baseCost,
-                Identifier.fromNamespaceAndPath(TOOLS_ID,
-                        "textures/gui/forge_table/modifier_icon/modifier_" + id.getPath() + ".png"));
+    private static List<Identifier> otherProtections(Identifier protection) {
+        return PROTECTIONS.stream().filter(id -> !id.equals(protection)).toList();
+    }
+
+    public static void addUpgrades(List<ToolUpgrade> registry) {
+        definitions().forEach((id, definition) -> registry.add(new ToolUpgrade(id, "upgrade." + id.getNamespace() + "." + id.getPath(), definition,
+                Identifier.fromNamespaceAndPath(TOOLS_ID, "textures/gui/forge_table/modifier_icon/modifier_" + id.getPath() + ".png"))));
     }
 
     public static Set<ToolRole> rolesFor(ArmorType type) {
@@ -124,8 +135,12 @@ public class ArmorModifiers {
 
     public static void addAttributes(ItemAttributeModifiers.Builder builder, List<ModifierEntry> modifiers,
                                      ArmorType type, EquipmentSlotGroup group) {
+        add(builder, modifiers, RESPIRATION, Attributes.OXYGEN_BONUS, 1f, AttributeModifier.Operation.ADD_VALUE, type, group);
+        add(builder, modifiers, AQUA_AFFINITY, Attributes.SUBMERGED_MINING_SPEED, 4f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, type, group);
         add(builder, modifiers, VITALITY, Attributes.MAX_HEALTH, 2f, AttributeModifier.Operation.ADD_VALUE, type, group);
+        add(builder, modifiers, SWIFT_SNEAK, Attributes.SNEAKING_SPEED, 0.15f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, SWIFTNESS, Attributes.MOVEMENT_SPEED, 0.05f, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, type, group);
+        add(builder, modifiers, DEPTH_STRIDER, Attributes.WATER_MOVEMENT_EFFICIENCY, 0.33f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, LEAPING, Attributes.JUMP_STRENGTH, 0.08f, AttributeModifier.Operation.ADD_VALUE, type, group);
         add(builder, modifiers, STEP_ASSIST, Attributes.STEP_HEIGHT, 0.5f, AttributeModifier.Operation.ADD_VALUE, type, group);
     }
@@ -141,6 +156,12 @@ public class ArmorModifiers {
 
     public static List<ActiveEffect> effects(List<ModifierEntry> modifiers) {
         List<ActiveEffect> out = new ArrayList<>();
+        effect(out, modifiers, PROTECTION, new DamageReductionEffect(perLevel(0.03f, 4)));
+        effect(out, modifiers, FIRE_RESISTANCE, new DamageReductionEffect(perLevel(0.08f, 4), DamageTypeTags.IS_FIRE));
+        effect(out, modifiers, BLAST_PROTECTION, new DamageReductionEffect(perLevel(0.08f, 4), DamageTypeTags.IS_EXPLOSION));
+        effect(out, modifiers, PROJECTILE_PROTECTION, new DamageReductionEffect(perLevel(0.08f, 4), DamageTypeTags.IS_PROJECTILE));
+        effect(out, modifiers, FEATHER_FALLING, new DamageReductionEffect(perLevel(0.12f, 4), DamageTypeTags.IS_FALL));
+        effect(out, modifiers, THORNS, new ReflectDamageEffect(perLevel(0.15f, 3), perLevel(1f, 3)));
         effect(out, modifiers, NIGHT_VISION, new WornEffect(MobEffects.NIGHT_VISION, 0));
         return out;
     }
@@ -149,5 +170,11 @@ public class ArmorModifiers {
                                ToolEffect effect) {
         int level = level(modifiers, id);
         if (level > 0) out.add(new ActiveEffect(effect, level));
+    }
+
+    private static LevelValue perLevel(float step, int levels) {
+        List<Float> values = new ArrayList<>();
+        for (int i = 1; i <= levels; i++) values.add(step * i);
+        return new LevelValue(values);
     }
 }

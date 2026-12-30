@@ -1,0 +1,11 @@
+{
+  "max_level": 3,
+  "roles": [
+    "leggings"
+  ],
+  "scaling": {
+    "base": 2,
+    "item": "minecraft:echo_shard",
+    "multiplier": 2.0
+  }
+}

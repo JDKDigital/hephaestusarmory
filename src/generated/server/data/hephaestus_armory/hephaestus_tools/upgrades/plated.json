@@ -1,0 +1,11 @@
+{
+  "max_level": 3,
+  "roles": [
+    "armor"
+  ],
+  "scaling": {
+    "base": 8,
+    "item": "minecraft:iron_ingot",
+    "multiplier": 2.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "max_level": 3,
+  "roles": [
+    "helmet"
+  ],
+  "scaling": {
+    "base": 4,
+    "item": "minecraft:prismarine_crystals",
+    "multiplier": 2.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "max_level": 1,
+  "roles": [
+    "helmet"
+  ],
+  "scaling": {
+    "base": 1,
+    "item": "minecraft:heart_of_the_sea",
+    "multiplier": 2.0
+  }
+}

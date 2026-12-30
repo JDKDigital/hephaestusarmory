@@ -1,0 +1,11 @@
+{
+  "max_level": 5,
+  "roles": [
+    "armor"
+  ],
+  "scaling": {
+    "base": 4,
+    "item": "minecraft:crying_obsidian",
+    "multiplier": 2.0
+  }
+}

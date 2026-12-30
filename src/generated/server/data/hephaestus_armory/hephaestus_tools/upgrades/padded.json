@@ -1,0 +1,11 @@
+{
+  "max_level": 2,
+  "roles": [
+    "armor"
+  ],
+  "scaling": {
+    "base": 8,
+    "item": "minecraft:white_wool",
+    "multiplier": 2.0
+  }
+}

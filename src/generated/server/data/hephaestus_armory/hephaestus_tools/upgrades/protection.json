@@ -1,0 +1,16 @@
+{
+  "incompatible": [
+    "hephaestus_armory:fire_resistance",
+    "hephaestus_armory:blast_protection",
+    "hephaestus_armory:projectile_protection"
+  ],
+  "max_level": 4,
+  "roles": [
+    "armor"
+  ],
+  "scaling": {
+    "base": 2,
+    "item": "minecraft:iron_block",
+    "multiplier": 2.0
+  }
+}

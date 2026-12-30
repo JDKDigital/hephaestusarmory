@@ -1,0 +1,16 @@
+{
+  "incompatible": [
+    "hephaestus_armory:protection",
+    "hephaestus_armory:fire_resistance",
+    "hephaestus_armory:projectile_protection"
+  ],
+  "max_level": 4,
+  "roles": [
+    "armor"
+  ],
+  "scaling": {
+    "base": 4,
+    "item": "minecraft:obsidian",
+    "multiplier": 2.0
+  }
+}

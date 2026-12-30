@@ -1,0 +1,11 @@
+{
+  "max_level": 3,
+  "roles": [
+    "boots"
+  ],
+  "scaling": {
+    "base": 1,
+    "item": "minecraft:nautilus_shell",
+    "multiplier": 2.0
+  }
+}

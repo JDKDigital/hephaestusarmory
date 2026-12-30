@@ -1,0 +1,16 @@
+{
+  "incompatible": [
+    "hephaestus_armory:protection",
+    "hephaestus_armory:blast_protection",
+    "hephaestus_armory:projectile_protection"
+  ],
+  "max_level": 4,
+  "roles": [
+    "armor"
+  ],
+  "scaling": {
+    "base": 4,
+    "item": "minecraft:magma_cream",
+    "multiplier": 2.0
+  }
+}

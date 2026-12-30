@@ -1,0 +1,11 @@
+{
+  "max_level": 4,
+  "roles": [
+    "boots"
+  ],
+  "scaling": {
+    "base": 8,
+    "item": "minecraft:feather",
+    "multiplier": 2.0
+  }
+}

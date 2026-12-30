@@ -58,14 +58,6 @@ public class ArmorIntegration implements ToolsExtension {
     }
 
     @Override
-    public void incompatibleUpgrades(BiConsumer<String, Set<String>> out) {
-        out.accept("protection", Set.of("fire_resistance", "blast_protection", "projectile_protection"));
-        out.accept("fire_resistance", Set.of("protection", "blast_protection", "projectile_protection"));
-        out.accept("blast_protection", Set.of("protection", "fire_resistance", "projectile_protection"));
-        out.accept("projectile_protection", Set.of("protection", "fire_resistance", "blast_protection"));
-    }
-
-    @Override
     public void masteryPaths(BiConsumer<String, List<String>> out) {
         out.accept("plate_helmet", List.of("clarity", "vigilance", "iron_will"));
         out.accept("plate_chestplate", List.of("bastion", "retaliation", "second_wind"));

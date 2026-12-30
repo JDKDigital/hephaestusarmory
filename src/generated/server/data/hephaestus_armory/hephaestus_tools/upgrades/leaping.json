@@ -1,0 +1,11 @@
+{
+  "max_level": 2,
+  "roles": [
+    "boots"
+  ],
+  "scaling": {
+    "base": 2,
+    "item": "minecraft:rabbit_foot",
+    "multiplier": 2.0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "max_level": 2,
+  "roles": [
+    "chestplate"
+  ],
+  "scaling": {
+    "base": 2,
+    "item": "minecraft:golden_apple",
+    "multiplier": 2.0
+  }
+}
